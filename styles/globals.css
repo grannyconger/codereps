@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme CSS variables ─────────────────────────────────────────────────── */
+
+:root,
+[data-theme="light"] {
+  --cr-bg-page:        #f9fafb;
+  --cr-bg-surface:     #ffffff;
+  --cr-bg-hover:       #f3f4f6;
+  --cr-border:         #e5e7eb;
+  --cr-border-light:   #f3f4f6;
+  --cr-text-primary:   #111827;
+  --cr-text-secondary: #4b5563;
+  --cr-text-muted:     #9ca3af;
+  --cr-text-faint:     #d1d5db;
+  --cr-accent:         #2563eb;
+  --cr-accent-bg:      #eff6ff;
+  --cr-accent-text:    #1d4ed8;
+  --cr-green-bg:       #f0fdf4;
+  --cr-green-border:   #86efac;
+  --cr-green-text:     #15803d;
+}
+
+[data-theme="dark"] {
+  --cr-bg-page:        #0f172a;
+  --cr-bg-surface:     #1e293b;
+  --cr-bg-hover:       #263347;
+  --cr-border:         #334155;
+  --cr-border-light:   #1e293b;
+  --cr-text-primary:   #f1f5f9;
+  --cr-text-secondary: #94a3b8;
+  --cr-text-muted:     #64748b;
+  --cr-text-faint:     #334155;
+  --cr-accent:         #60a5fa;
+  --cr-accent-bg:      #1e3a5f;
+  --cr-accent-text:    #93c5fd;
+  --cr-green-bg:       #052e16;
+  --cr-green-border:   #166534;
+  --cr-green-text:     #4ade80;
+}
+
+[data-theme="ocean"] {
+  --cr-bg-page:        #0c1b2e;
+  --cr-bg-surface:     #0f2942;
+  --cr-bg-hover:       #163557;
+  --cr-border:         #1e4976;
+  --cr-border-light:   #0f2942;
+  --cr-text-primary:   #e0f2fe;
+  --cr-text-secondary: #7dd3fc;
+  --cr-text-muted:     #38bdf8;
+  --cr-text-faint:     #1e4976;
+  --cr-accent:         #38bdf8;
+  --cr-accent-bg:      #0c4a6e;
+  --cr-accent-text:    #7dd3fc;
+  --cr-green-bg:       #022c22;
+  --cr-green-border:   #065f46;
+  --cr-green-text:     #34d399;
+}
+
+[data-theme="contrast"] {
+  --cr-bg-page:        #000000;
+  --cr-bg-surface:     #1a1a1a;
+  --cr-bg-hover:       #2a2a2a;
+  --cr-border:         #ffff00;
+  --cr-border-light:   #333333;
+  --cr-text-primary:   #ffffff;
+  --cr-text-secondary: #ffff00;
+  --cr-text-muted:     #cccccc;
+  --cr-text-faint:     #555555;
+  --cr-accent:         #ffff00;
+  --cr-accent-bg:      #2a2a00;
+  --cr-accent-text:    #ffff00;
+  --cr-green-bg:       #001a00;
+  --cr-green-border:   #00ff00;
+  --cr-green-text:     #00ff00;
+}
+
+/* ── Apply theme variables to Tailwind classes ───────────────────────────── */
+
+[data-theme="dark"],
+[data-theme="ocean"],
+[data-theme="contrast"] {
+
+  .bg-white        { background-color: var(--cr-bg-surface) !important; }
+  .bg-gray-50      { background-color: var(--cr-bg-page)    !important; }
+  .bg-gray-100     { background-color: var(--cr-bg-hover)   !important; }
+  .bg-gray-200     { background-color: var(--cr-bg-hover)   !important; }
+  .bg-green-50     { background-color: var(--cr-green-bg)   !important; }
+  .bg-green-100    { background-color: var(--cr-green-bg)   !important; }
+  .bg-blue-50      { background-color: var(--cr-accent-bg)  !important; }
+  .bg-blue-100     { background-color: var(--cr-accent-bg)  !important; }
+
+  .text-gray-900   { color: var(--cr-text-primary)   !important; }
+  .text-gray-800   { color: var(--cr-text-primary)   !important; }
+  .text-gray-700   { color: var(--cr-text-secondary) !important; }
+  .text-gray-600   { color: var(--cr-text-secondary) !important; }
+  .text-gray-500   { color: var(--cr-text-muted)     !important; }
+  .text-gray-400   { color: var(--cr-text-muted)     !important; }
+  .text-gray-200   { color: var(--cr-text-faint)     !important; }
+  .text-blue-600   { color: var(--cr-accent-text)    !important; }
+  .text-blue-700   { color: var(--cr-accent-text)    !important; }
+  .text-green-700  { color: var(--cr-green-text)     !important; }
+  .text-green-800  { color: var(--cr-green-text)     !important; }
+
+  .border-gray-200 { border-color: var(--cr-border)       !important; }
+  .border-gray-100 { border-color: var(--cr-border-light) !important; }
+  .border-green-300 { border-color: var(--cr-green-border) !important; }
+
+  /* ExerciseCard unlocked hover */
+  .hover\:border-blue-300:hover { border-color: var(--cr-accent) !important; }
+  .hover\:bg-gray-50:hover      { background-color: var(--cr-bg-hover) !important; }
+  .hover\:bg-green-100:hover    { background-color: var(--cr-bg-hover) !important; }
+
+  /* Prose / markdown */
+  .prose { color: var(--cr-text-secondary) !important; }
+  .prose p, .prose li, .prose code { color: var(--cr-text-secondary) !important; }
+  .prose h1, .prose h2, .prose h3 { color: var(--cr-text-primary) !important; }
+  .prose strong { color: var(--cr-text-primary) !important; }
+  .prose pre { background-color: var(--cr-bg-hover) !important; }
+
+  /* textarea / input */
+  textarea, input[type="text"] {
+    background-color: var(--cr-bg-page)    !important;
+    color:            var(--cr-text-primary) !important;
+    border-color:     var(--cr-border)     !important;
+  }
+}
+
+/* ── Blockly widget z-index overrides ───────────────────────────────────── */
+.blocklyWidgetDiv,
+.blocklyDropDownDiv,
+.blocklyTooltipDiv {
+  z-index: 1000 !important;
+}
+
+/* ── Feedback screen entrance animation ─────────────────────────────────── */
+@keyframes feedbackIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.feedback-screen-enter {
+  animation: feedbackIn 0.25s ease-out forwards;
+}
+
+/* ── Blockly workspace fills its container ───────────────────────────────── */
+.blockly-container .injectionDiv {
+  border-radius: 8px;
+  overflow: hidden;
+}

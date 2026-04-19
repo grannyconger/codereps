@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "tutorial-01",
+    "title": "Tutorial: Drag Your First Block",
+    "skillTag": "tutorial",
+    "order": 1,
+    "starterXml": "",
+    "directions": "## Welcome to CodeReps!\n\nYou build programs by dragging **blocks** from the toolbox on the left into the workspace.\n\n**Try it now:**\n\n1. Find the **Variables** category in the left toolbox.\n2. Click it to open the block menu.\n3. Drag the block that says **var x = 0** into the workspace area.\n4. Watch the **Generated JavaScript** box fill in below.\n\nOnce you see code appear, click **Submit**!",
+    "checks": [
+      {
+        "type": "minLength",
+        "value": 5
+      }
+    ],
+    "rubric": "This is a tutorial. Any block placed in the workspace is acceptable. Mark as acceptable as long as any JavaScript code is generated."
+  },
+  {
+    "id": "tutorial-02",
+    "title": "Tutorial: Print to the Console",
+    "skillTag": "tutorial",
+    "order": 2,
+    "starterXml": "",
+    "directions": "## Print to the Console\n\n`console.log()` is how JavaScript shows output. Let's use it!\n\n**Try it now:**\n\n1. Open the **Lists** category in the toolbox.\n2. Drag the **console.log( )** block into the workspace.\n3. Open the **Math** category and drag a **\" \"** text block into the slot inside console.log.\n4. Type any message inside the text block — like your name!\n5. Click **Submit** when ready.\n\n*Tip: blocks snap together like puzzle pieces.*",
+    "checks": [
+      {
+        "type": "contains",
+        "value": "console.log"
+      }
+    ],
+    "rubric": "Tutorial. Student must use console.log with any value. Acceptable if console.log appears with any content."
+  },
+  {
+    "id": "concept-01",
+    "title": "Create a List",
+    "skillTag": "lists",
+    "order": 3,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "",
+        "directions": "## Create a List\n\nA **list** stores multiple items in one variable.\n\n**Your task:**\n\n1. From **Lists**, drag **var list = [ ]**. Name it `colors`.\n2. Use **appendItem()** three times to add in order: `\"red\"`, `\"blue\"`, `\"green\"`.\n3. Use **console.log()** to print the whole list.\n\n*Use a Text block from Math for each item value.*",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "red"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create a list called colors, add red/blue/green using appendItem (generates push), and print the list with console.log. All three items and console.log must be present."
+      },
+      {
+        "version": "B",
+        "starterXml": "",
+        "directions": "## Create a List\n\n**Your task:**\n\n1. Use **var list = [ ]** from Lists. Name it `fruits`.\n2. Use **appendItem()** to add in order: `\"apple\"`, `\"banana\"`, `\"mango\"`.\n3. Use **console.log()** to print the list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "apple"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create a list called fruits, add apple/banana/mango using appendItem, and print with console.log."
+      },
+      {
+        "version": "C",
+        "starterXml": "",
+        "directions": "## Create a List\n\n**Your task:**\n\n1. Use **var list = [ ]** from Lists. Name it `cities`.\n2. Use **appendItem()** to add: `\"Atlanta\"`, `\"Denver\"`, `\"Austin\"`.\n3. Use **console.log()** to print the list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "Atlanta"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create a list called cities, add Atlanta/Denver/Austin using appendItem, and print with console.log."
+      },
+      {
+        "version": "D",
+        "starterXml": "",
+        "directions": "## Create a List\n\n**Your task:**\n\n1. Use **var list = [ ]** from Lists. Name it `sports`.\n2. Use **appendItem()** to add: `\"soccer\"`, `\"tennis\"`, `\"basketball\"`.\n3. Use **console.log()** to print the list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "soccer"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create a list called sports, add soccer/tennis/basketball using appendItem, and print with console.log."
+      }
+    ]
+  },
+  {
+    "id": "concept-02",
+    "title": "Access an Item by Index",
+    "skillTag": "lists",
+    "order": 4,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access an Item by Index\n\nList items are numbered starting at **0** (zero-based indexing).\n\nYour workspace already has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:** Use **console.log()** and the **list[ ]** access block to print only the **first item** (index `0`).",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "[0]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must access colors[0] and print with console.log. Hardcoding the string \"red\" directly is not acceptable."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access an Item by Index\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\"];\n```\n\n**Your task:** Print only the **second item** (index `1`) using the **list[ ]** block and console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "[1]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must access fruits[1] and print with console.log."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access an Item by Index\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\"];\n```\n\n**Your task:** Print only the **third item** (index `2`) using console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "[2]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must access cities[2] and print with console.log."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">basketball</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access an Item by Index\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\", \"basketball\"];\n```\n\n**Your task:** Print only the **second item** (index `1`) using console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "[1]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must access sports[1] and print with console.log."
+      }
+    ]
+  },
+  {
+    "id": "concept-03",
+    "title": "Use .length to Find List Size",
+    "skillTag": "lists",
+    "order": 5,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Use .length to Find List Size\n\nThe `.length` property tells you how many items are in a list.\n\nYour workspace has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:** Print the number of items using the **list .length** block and console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors.length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use colors.length and print with console.log. Expected output: 3."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">grape</field></block></value></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Use .length to Find List Size\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\", \"grape\"];\n```\n\n**Your task:** Print the number of items in `fruits` using `.length`.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits.length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use fruits.length and print with console.log. Expected output: 4."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Raleigh</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Tampa</field></block></value></block></next></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Use .length to Find List Size\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\", \"Raleigh\", \"Tampa\"];\n```\n\n**Your task:** Print the number of items in `cities` using `.length`.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities.length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use cities.length and print with console.log. Expected output: 5."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value></block></next></block></next></block></xml>",
+        "directions": "## Use .length to Find List Size\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\"];\n```\n\n**Your task:** Print the number of items in `sports` using `.length`.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports.length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use sports.length and print with console.log. Expected output: 2."
+      }
+    ]
+  },
+  {
+    "id": "concept-04",
+    "title": "Access the Last Item Using .length - 1",
+    "skillTag": "lists",
+    "order": 6,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access the Last Item Using .length - 1\n\nThe last item is always at index `list.length - 1` — this works no matter how long the list is!\n\nYour workspace has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:** Print the **last item** using `.length - 1`. **Do NOT hardcode the index number.**\n\n*Hint: put a subtract block inside the list[ ] access block.*",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          },
+          {
+            "type": "notContains",
+            "value": "[2]"
+          }
+        ],
+        "rubric": "Student must access colors[colors.length - 1] and print it. Hardcoding [2] is NOT acceptable. Must use .length - 1 pattern."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">grape</field></block></value></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access the Last Item Using .length - 1\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\", \"grape\"];\n```\n\n**Your task:** Print the **last item** using `.length - 1`. Do NOT hardcode the index.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          },
+          {
+            "type": "notContains",
+            "value": "[3]"
+          }
+        ],
+        "rubric": "Student must use fruits[fruits.length - 1]. Hardcoding [3] is NOT acceptable."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Raleigh</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Tampa</field></block></value></block></next></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access the Last Item Using .length - 1\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\", \"Raleigh\", \"Tampa\"];\n```\n\n**Your task:** Print the **last item** using `.length - 1`. Do NOT hardcode the index.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          },
+          {
+            "type": "notContains",
+            "value": "[4]"
+          }
+        ],
+        "rubric": "Student must use cities[cities.length - 1]. Hardcoding [4] is NOT acceptable."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">basketball</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">volleyball</field></block></value></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Access the Last Item Using .length - 1\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\", \"basketball\", \"volleyball\"];\n```\n\n**Your task:** Print the **last item** using `.length - 1`. Do NOT hardcode the index.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          },
+          {
+            "type": "notContains",
+            "value": "[3]"
+          }
+        ],
+        "rubric": "Student must use sports[sports.length - 1]. Hardcoding [3] is NOT acceptable."
+      }
+    ]
+  },
+  {
+    "id": "concept-05",
+    "title": "Replace an Item in a List",
+    "skillTag": "lists",
+    "order": 7,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Replace an Item in a List\n\nYou can overwrite any item: `list[index] = \"new value\";`\n\nYour workspace has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:**\n1. Use the **list[ ] =** block from Lists to replace `\"blue\"` (index `1`) with `\"purple\"`.\n2. Print the updated list with console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "purple"
+          },
+          {
+            "type": "contains",
+            "value": "[1]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must replace colors[1] with \"purple\" using list assignment and print the updated list."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Replace an Item in a List\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\"];\n```\n\n**Your task:**\n1. Use the **list[ ] =** block to replace `\"banana\"` (index `1`) with `\"peach\"`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "peach"
+          },
+          {
+            "type": "contains",
+            "value": "[1]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must replace fruits[1] with \"peach\" and print the updated list."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Replace an Item in a List\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\"];\n```\n\n**Your task:**\n1. Use the **list[ ] =** block to replace `\"Atlanta\"` (index `0`) with `\"Charlotte\"`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "Charlotte"
+          },
+          {
+            "type": "contains",
+            "value": "[0]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must replace cities[0] with \"Charlotte\" and print the updated list."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">basketball</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Replace an Item in a List\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\", \"basketball\"];\n```\n\n**Your task:**\n1. Use the **list[ ] =** block to replace `\"basketball\"` (index `2`) with `\"baseball\"`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "baseball"
+          },
+          {
+            "type": "contains",
+            "value": "[2]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must replace sports[2] with \"baseball\" and print the updated list."
+      }
+    ]
+  },
+  {
+    "id": "concept-06",
+    "title": "Add an Item Using appendItem()",
+    "skillTag": "lists",
+    "order": 8,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Add an Item Using appendItem()\n\n`appendItem(list, item)` adds a new item to the **end** of a list.\n\nYour workspace has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:**\n1. Use **appendItem()** to add `\"yellow\"` to the end of `colors`.\n2. Print the updated list with console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "yellow"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use appendItem (push) to add \"yellow\" to colors and print the result. List should have 4 items."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Add an Item Using appendItem()\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\"];\n```\n\n**Your task:**\n1. Use **appendItem()** to add `\"kiwi\"` to the end of `fruits`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "kiwi"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use appendItem (push) to add \"kiwi\" to fruits and print the result."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Add an Item Using appendItem()\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\"];\n```\n\n**Your task:**\n1. Use **appendItem()** to add `\"Miami\"` to the end of `cities`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "Miami"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use appendItem (push) to add \"Miami\" to cities and print the result."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">basketball</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Add an Item Using appendItem()\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\", \"basketball\"];\n```\n\n**Your task:**\n1. Use **appendItem()** to add `\"volleyball\"` to the end of `sports`.\n2. Print the updated list.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": "volleyball"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use appendItem (push) to add \"volleyball\" to sports and print the result."
+      }
+    ]
+  },
+  {
+    "id": "concept-07",
+    "title": "Remove an Item Using removeItem()",
+    "skillTag": "lists",
+    "order": 9,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">colors</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">red</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">blue</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">colors</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">green</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Remove an Item Using removeItem()\n\n`removeItem(list, index)` removes the item at a given index and shifts the rest.\n\nYour workspace has:\n```\nvar colors = [\"red\", \"blue\", \"green\"];\n```\n\n**Your task:**\n1. Use **removeItem()** to remove the item at index `1`.\n2. Print the updated list.\n3. Print the new length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use removeItem (splice) to remove colors[1], then print the updated list AND the new length. Both console.log calls required."
+      },
+      {
+        "version": "B",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">fruits</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">apple</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">banana</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">fruits</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">mango</field></block></value></block></next></block></next></block></next></block></xml>",
+        "directions": "## Remove an Item Using removeItem()\n\nYour workspace has:\n```\nvar fruits = [\"apple\", \"banana\", \"mango\"];\n```\n\n**Your task:**\n1. Use **removeItem()** to remove the item at index `0`.\n2. Print the updated list.\n3. Print the new length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use removeItem (splice) to remove fruits[0], then print the updated list AND the new length."
+      },
+      {
+        "version": "C",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">cities</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Atlanta</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Denver</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Austin</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">cities</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">Raleigh</field></block></value></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Remove an Item Using removeItem()\n\nYour workspace has:\n```\nvar cities = [\"Atlanta\", \"Denver\", \"Austin\", \"Raleigh\"];\n```\n\n**Your task:**\n1. Use **removeItem()** to remove the item at index `2`.\n2. Print the updated list.\n3. Print the new length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use removeItem (splice) to remove cities[2], then print the updated list AND the new length."
+      },
+      {
+        "version": "D",
+        "starterXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"cdo_create_list\" x=\"20\" y=\"20\"><field name=\"NAME\">sports</field><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">soccer</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">tennis</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">basketball</field></block></value><next><block type=\"cdo_append_item\"><field name=\"LIST\">sports</field><value name=\"ITEM\"><block type=\"text\"><field name=\"TEXT\">volleyball</field></block></value></block></next></block></next></block></next></block></next></block></xml>",
+        "directions": "## Remove an Item Using removeItem()\n\nYour workspace has:\n```\nvar sports = [\"soccer\", \"tennis\", \"basketball\", \"volleyball\"];\n```\n\n**Your task:**\n1. Use **removeItem()** with `.length - 1` to remove the **last item**.\n2. Print the updated list.\n3. Print the new length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use removeItem (splice) with .length - 1 to remove the last item from sports. Must print both the updated list and the new length."
+      }
+    ]
+  },
+  {
+    "id": "concept-08",
+    "title": "Import a Dataset and Use getColumn()",
+    "skillTag": "data",
+    "order": 10,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "",
+        "directions": "## Import a Dataset and Use getColumn()\n\nIn Code.org App Lab, `getColumn(dataset, column)` pulls an entire column from an imported dataset as a list.\n\n**Your task (syntax practice):**\n1. Use **var x =** from Variables and **getColumn()** from Lists to write:\n   `var movieTitles = getColumn(\"movies\", \"title\");`\n2. Print `movieTitles` with console.log.\n3. Print `movieTitles.length` with console.log.\n\n*In the real App Lab you would import the movies dataset in the Data tab first.*",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "movieTitles"
+          },
+          {
+            "type": "contains",
+            "value": "getColumn"
+          },
+          {
+            "type": "contains",
+            "value": "movies"
+          },
+          {
+            "type": "contains",
+            "value": "title"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create movieTitles using getColumn(\"movies\", \"title\"), then print the variable and its length. Both console.log calls required."
+      },
+      {
+        "version": "B",
+        "starterXml": "",
+        "directions": "## Import a Dataset and Use getColumn()\n\n**Your task (syntax practice):**\n1. Write: `var artistNames = getColumn(\"songs\", \"artist\");`\n2. Print `artistNames` with console.log.\n3. Print `artistNames.length` with console.log.\n\n*In the real App Lab, import the songs dataset in the Data tab first.*",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "artistNames"
+          },
+          {
+            "type": "contains",
+            "value": "getColumn"
+          },
+          {
+            "type": "contains",
+            "value": "songs"
+          },
+          {
+            "type": "contains",
+            "value": "artist"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create artistNames using getColumn(\"songs\", \"artist\"), then print the variable and its length."
+      },
+      {
+        "version": "C",
+        "starterXml": "",
+        "directions": "## Import a Dataset and Use getColumn()\n\n**Your task (syntax practice):**\n1. Write: `var animalNames = getColumn(\"animals\", \"name\");`\n2. Print `animalNames` with console.log.\n3. Print `animalNames.length` with console.log.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "animalNames"
+          },
+          {
+            "type": "contains",
+            "value": "getColumn"
+          },
+          {
+            "type": "contains",
+            "value": "animals"
+          },
+          {
+            "type": "contains",
+            "value": "name"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must create animalNames using getColumn(\"animals\", \"name\"), then print the variable and its length."
+      },
+      {
+        "version": "D",
+        "starterXml": "",
+        "directions": "## Import a Dataset and Use getColumn()\n\n**Your task (open-ended):**\n1. Use **getColumn()** with any dataset name and column name of your choice.\n2. Store the result in a descriptive variable.\n3. Print the list, its `.length`, and the last item using `.length - 1`.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "getColumn"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must use getColumn() with any dataset/column, store in a variable, then print the full list, its length, and the last item using .length - 1."
+      }
+    ]
+  },
+  {
+    "id": "concept-09",
+    "title": "Multi-Step List Manipulation",
+    "skillTag": "lists",
+    "order": 11,
+    "starterXml": "",
+    "directions": "",
+    "checks": [],
+    "rubric": "",
+    "variants": [
+      {
+        "version": "A",
+        "starterXml": "",
+        "directions": "## Multi-Step List Manipulation\n\nComplete **all six steps** in order:\n\n1. Create a list called **colors** with 3 items of your choice.\n2. Print the list.\n3. Add a new color to the end using **appendItem()**.\n4. Print the new length.\n5. Replace the first item (index 0) with a different color.\n6. Print the last item using `.length - 1`.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "colors"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "[0]"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must complete all 6 steps: create colors list, print it, use appendItem, print new length, replace index 0, print last item with .length-1. All steps must be evident."
+      },
+      {
+        "version": "B",
+        "starterXml": "",
+        "directions": "## Multi-Step List Manipulation\n\nComplete **all six steps** in order:\n\n1. Create a list called **fruits** with 4 items of your choice.\n2. Print the length.\n3. Remove the item at index 0 using **removeItem()**.\n4. Print the list after removal.\n5. Add two new fruits using **appendItem()** twice.\n6. Print the final length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "fruits"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": "push"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must: create fruits with 4 items, print length, use removeItem, print list, use appendItem twice, print final length."
+      },
+      {
+        "version": "C",
+        "starterXml": "",
+        "directions": "## Multi-Step List Manipulation\n\nComplete **all six steps** in order:\n\n1. Create a list called **cities** with 3 items of your choice.\n2. Print the first item (index `0`).\n3. Print the last item using `.length - 1`.\n4. Replace the middle item (index 1) with a new city.\n5. Print the full updated list.\n6. Print the length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "cities"
+          },
+          {
+            "type": "contains",
+            "value": "[0]"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must: create cities list, print first item (index 0), print last item (.length-1), replace middle item, print updated list, print length."
+      },
+      {
+        "version": "D",
+        "starterXml": "",
+        "directions": "## Multi-Step List Manipulation\n\nComplete **all six steps** in order:\n\n1. Create a list called **sports** with 5 items of your choice.\n2. Print the list and its length.\n3. Remove the last item using **removeItem()** with `.length - 1`.\n4. Replace what is now the last item with a sport of your choice.\n5. Print the final list.\n6. Print the final length.",
+        "checks": [
+          {
+            "type": "contains",
+            "value": "sports"
+          },
+          {
+            "type": "contains",
+            "value": "splice"
+          },
+          {
+            "type": "contains",
+            "value": ".length"
+          },
+          {
+            "type": "contains",
+            "value": "- 1"
+          },
+          {
+            "type": "contains",
+            "value": "console.log"
+          }
+        ],
+        "rubric": "Student must: create sports with 5 items, print list and length, use removeItem with .length-1, replace new last item, print final list and final length."
+      }
+    ]
+  }
+]
