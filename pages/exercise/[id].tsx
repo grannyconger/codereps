@@ -16,10 +16,7 @@ const BlocklyWorkspace = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div
-        className="flex items-center justify-center border border-gray-200 rounded-xl bg-gray-50"
-        style={{ minHeight: 500 }}
-      >
+      <div className="flex items-center justify-center h-full rounded-xl border border-gray-200 bg-gray-50">
         <p className="text-gray-400 text-sm">Loading workspace…</p>
       </div>
     ),
@@ -31,7 +28,6 @@ const exercises = exercisesData as Exercise[];
 /**
  * Pick the exercise variant for a given student UID.
  * The same student always gets the same version (deterministic hash).
- * Returns the base exercise fields if no variants array is present.
  */
 function resolveVariant(
   exercise: Exercise,
@@ -46,7 +42,6 @@ function resolveVariant(
       version: null,
     };
   }
-  // Sum char codes of uid for a stable, non-sequential hash
   const hash = uid.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
   const variant: ExerciseVariant = exercise.variants[hash % exercise.variants.length];
   return {
@@ -58,20 +53,62 @@ function resolveVariant(
   };
 }
 
+// ── Audio helpers ─────────────────────────────────────────────────────────────
+
+function playAcceptableTone(): void {
+  try {
+    const ctx = new (window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t = ctx.currentTime + i * 0.18;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.28, t + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+      osc.start(t);
+      osc.stop(t + 0.45);
+    });
+  } catch {
+    // Browser may block AudioContext without a user gesture — silently ignore
+  }
+}
+
+function playUnacceptableTone(): void {
+  try {
+    const ctx = new (window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(330, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(220, ctx.currentTime + 0.6);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.9);
+  } catch {
+    // Silently ignore
+  }
+}
+
+// ── Component ─────────────────────────────────────────────────────────────────
+
 export default function ExercisePage() {
   const router = useRouter();
   const { id } = router.query as { id?: string };
   const user = useAuth();
   const { cycleTheme, themeLabel, themeIcon } = useTheme();
 
-  // Holds the latest generated JS from the workspace.
-  // A plain ref (not state) so reading it in handleSubmit is always current
-  // without causing re-renders on every keystroke inside the workspace.
   const generatedJsRef = useRef<string>('');
-
-  // Incrementing this tells BlocklyWorkspace to reset itself (Try Again).
   const [resetSignal, setResetSignal] = useState(0);
-
   const [overrideCode, setOverrideCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -93,15 +130,35 @@ export default function ExercisePage() {
     }
   }, [user, id]);
 
-  const exercise = id ? exercises.find((e) => e.id === id) : undefined;
+  // Play audio and fire confetti when feedback arrives
+  useEffect(() => {
+    if (!feedbackResult) return;
+    if (feedbackResult.status === 'acceptable') {
+      playAcceptableTone();
+      import('canvas-confetti').then(({ default: confetti }) => {
+        confetti({
+          particleCount: 160,
+          spread: 80,
+          origin: { y: 0.55 },
+          colors: ['#00C853', '#ffffff', '#69F0AE', '#00E676', '#B9F6CA'],
+        });
+        setTimeout(() => {
+          confetti({ particleCount: 80, angle: 60, spread: 55, origin: { x: 0, y: 0.65 } });
+          confetti({ particleCount: 80, angle: 120, spread: 55, origin: { x: 1, y: 0.65 } });
+        }, 300);
+      });
+    } else {
+      playUnacceptableTone();
+    }
+  }, [feedbackResult]);
 
-  // Stable reference so BlocklyWorkspace's useEffect dependency array
-  // doesn't change on every render (which would re-initialize Blockly).
-  // Must be defined before any early return to satisfy React's rules of hooks.
+  // Stable callback — must be defined before any early return (React rules of hooks)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleCodeChange = useCallback((code: string) => {
     generatedJsRef.current = code;
   }, []);
+
+  const exercise = id ? exercises.find((e) => e.id === id) : undefined;
 
   if (!user || !exercise) {
     return (
@@ -126,13 +183,10 @@ export default function ExercisePage() {
     return !!getNextExercise();
   }
 
-  // ---------- workspace callback ----------
-
   // ---------- submit ----------
 
   async function handleSubmit() {
     setSubmitError('');
-
     const generatedJs = generatedJsRef.current;
 
     if (!generatedJs.trim()) {
@@ -142,7 +196,7 @@ export default function ExercisePage() {
 
     setSubmitting(true);
 
-    // 1. Deterministic checks (client-side, instant) using variant-specific rules
+    // 1. Deterministic checks (client-side, instant)
     const { passed: detPassed, failedChecks } = runChecks(generatedJs, variant.checks);
 
     // 2. Call Claude via the API route
@@ -157,7 +211,6 @@ export default function ExercisePage() {
           deterministicResult: detPassed ? 'pass' : 'fail',
           failedChecks,
           overrideCode: overrideCode.trim() || undefined,
-          // Pass variant-specific context so Claude evaluates the right version
           variantDirections: variant.directions,
           variantRubric: variant.rubric,
         }),
@@ -172,8 +225,7 @@ export default function ExercisePage() {
 
       evalResult = await res.json();
     } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : 'Submission failed. Try again.';
+      const message = err instanceof Error ? err.message : 'Submission failed. Try again.';
       setSubmitError(message);
       setSubmitting(false);
       return;
@@ -196,16 +248,15 @@ export default function ExercisePage() {
     saveAttempt(user!.uid, exercise!.id, attempt);
     setPastAttempts(getAttempts(user!.uid, exercise!.id));
 
-    // 4. Show feedback screen
+    // 4. Show feedback panel
     setFeedbackResult(evalResult);
     setSubmitting(false);
   }
 
-  // ---------- feedback screen actions ----------
+  // ---------- feedback panel actions ----------
 
   function handleTryAgain() {
-    setResetSignal((s) => s + 1);
-    generatedJsRef.current = '';
+    // Close the feedback panel — workspace keeps its current blocks untouched
     setFeedbackResult(null);
     setOverrideCode('');
   }
@@ -227,25 +278,12 @@ export default function ExercisePage() {
 
   // ---------- render ----------
 
-  // When a result is available, show only the feedback screen.
-  // Returning here completely unmounts the workspace so nothing bleeds through.
-  if (feedbackResult) {
-    return (
-      <FeedbackScreen
-        result={feedbackResult}
-        exerciseTitle={exercise.title}
-        hasNextExercise={hasNextExercise()}
-        onTryAgain={handleTryAgain}
-        onContinue={handleContinue}
-        onBackToList={() => router.push('/')}
-      />
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Header — full width */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
+    // h-screen locks the page to the viewport so the workspace fills the full height
+    <div className="h-screen bg-gray-50 flex flex-col">
+
+      {/* Header — full width, fixed height */}
+      <header className="bg-white border-b border-gray-200 flex-shrink-0 z-10">
         <div className="w-full px-4 sm:px-6 h-14 flex items-center gap-3">
           <button
             onClick={() => router.push('/')}
@@ -273,7 +311,6 @@ export default function ExercisePage() {
               </span>
             )}
           </h1>
-          {/* Theme toggle */}
           <button
             onClick={cycleTheme}
             title={`Theme: ${themeLabel}`}
@@ -285,13 +322,13 @@ export default function ExercisePage() {
         </div>
       </header>
 
-      {/* Body — full width, left panel + right workspace */}
-      <div className="flex-1 w-full px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+      {/* Body — fills remaining height, splits into left panel + workspace */}
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
 
-        {/* ---- Left panel: directions + submit ---- */}
-        <aside className="lg:w-80 xl:w-96 flex-shrink-0 flex flex-col gap-4">
+        {/* ── Left panel: instructions + submit/feedback ── */}
+        <aside className="lg:w-80 xl:w-96 flex-shrink-0 flex flex-col gap-4 p-4 sm:p-5 overflow-y-auto border-b lg:border-b-0 lg:border-r border-gray-200">
 
-          {/* Directions card */}
+          {/* Exercise info + directions */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
@@ -309,46 +346,60 @@ export default function ExercisePage() {
             </div>
           </div>
 
-          {/* Submit card */}
-          <div className="bg-white rounded-xl border border-gray-200 p-5 flex flex-col gap-4">
-            <button
-              onClick={handleSubmit}
-              disabled={submitting}
-              className="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg text-base transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-            >
-              {submitting ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-                    <path fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" className="opacity-75" />
-                  </svg>
-                  Evaluating…
-                </span>
-              ) : (
-                'Submit'
+          {/* Submit card — hidden when feedback is showing */}
+          {!feedbackResult && (
+            <div className="bg-white rounded-xl border border-gray-200 p-5 flex flex-col gap-4">
+              <button
+                onClick={handleSubmit}
+                disabled={submitting}
+                className="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg text-base transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                {submitting ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
+                      <path fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" className="opacity-75" />
+                    </svg>
+                    Evaluating…
+                  </span>
+                ) : (
+                  'Submit'
+                )}
+              </button>
+
+              {submitError && (
+                <p className="text-sm text-red-600">{submitError}</p>
               )}
-            </button>
 
-            {submitError && (
-              <p className="text-sm text-red-600">{submitError}</p>
-            )}
-
-            {/* Teacher override — deliberately small and unobtrusive */}
-            <div>
-              <label htmlFor="override-code" className="block text-xs text-gray-400 mb-1">
-                Override code
-              </label>
-              <input
-                id="override-code"
-                type="text"
-                value={overrideCode}
-                onChange={(e) => setOverrideCode(e.target.value)}
-                className="w-full text-xs border border-gray-200 rounded-md px-2.5 py-1.5 text-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-300"
-                autoComplete="off"
-                spellCheck={false}
-              />
+              {/* Teacher override — deliberately small and unobtrusive */}
+              <div>
+                <label htmlFor="override-code" className="block text-xs text-gray-400 mb-1">
+                  Override code
+                </label>
+                <input
+                  id="override-code"
+                  type="text"
+                  value={overrideCode}
+                  onChange={(e) => setOverrideCode(e.target.value)}
+                  className="w-full text-xs border border-gray-200 rounded-md px-2.5 py-1.5 text-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-300"
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* Inline feedback panel — replaces submit card after submission */}
+          {feedbackResult && (
+            <FeedbackScreen
+              result={feedbackResult}
+              exerciseTitle={exercise.title}
+              hasNextExercise={hasNextExercise()}
+              onTryAgain={handleTryAgain}
+              onContinue={handleContinue}
+              onBackToList={() => router.push('/')}
+            />
+          )}
 
           {/* Attempt history (collapsible) */}
           {pastAttempts.length > 0 && (
@@ -396,8 +447,8 @@ export default function ExercisePage() {
           )}
         </aside>
 
-        {/* ---- Right panel: Blockly workspace ---- */}
-        <main className="flex-1 min-w-0">
+        {/* ── Blockly workspace — fills the remaining width and full height ── */}
+        <main className="flex-1 min-h-0 p-4 sm:p-5 overflow-hidden">
           <BlocklyWorkspace
             exerciseId={exercise.id}
             starterXml={variant.starterXml}
